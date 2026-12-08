@@ -1,0 +1,137 @@
+/* ============================================================================
+   DOMANE DESIGN TOKENS — single authoritative source of truth
+   ════════════════════════════════════════════════════════════════════════════
+   POLISH PASS — Softer, more neutral background for the "soothing discover"
+   feel. Colors shifted warmer (less blue-grey). Shadows softened. All other
+   tokens (spacing, radius, motion, type) unchanged.
+   ============================================================================ */
+
+:root {
+  color-scheme: light;
+
+  /* ── Color: brand ────────────────────────────────────────────── */
+  --brand-blue:       #1F5BFF;
+  --brand-blue-hover: #174CE0;
+  --brand-blue-soft:  #EAF0FF;
+  --brand-black:      #0A0A0A;
+  --brand-white:      #FFFFFF;
+
+  /* ── Color: accents ──────────────────────────────────────────── */
+  --accent-violet:  #8057E8;
+  --accent-pink:    #E6538D;
+  --accent-orange:  #E58A36;
+  --accent-teal:    #159D91;
+  --accent-green:   #239B70;
+  --accent-red:     #C8384A;   /* white text AA */
+
+  /* ── Color: surfaces (light — polished) ──────────────────────── */
+  --bg:                #F7F7F9;   /* was #F4F5F9 — warmer, calmer */
+  --surface:           #FFFFFF;
+  --surface-elevated:  #FFFFFF;
+  --surface-soft:      #FAFAFB;   /* was #F7F8FC — lighter, more neutral */
+  --surface-strong:    #EFEFF2;   /* was #ECEEF4 */
+
+  /* ── Color: foreground (light) ───────────────────────────────── */
+  --ink:            #15161B;      /* was #171923 — slightly darker for contrast */
+  --ink-strong:     #0E0F13;
+  --on-blue:        #FFFFFF;
+  --text-secondary: #5A6172;   /* AA 6.3:1 on white */
+  --text-muted:     #667085;   /* AA 5.0:1 on white (was 2.6:1) */
+
+  /* ── Color: lines + fills (light) ────────────────────────────── */
+  --hairline:           #ECEDF0;  /* was #E8EAF0 — softer */
+  --subtle-fill:        #F3F4F6;
+  --subtle-fill-hover:  #EAEBEF;
+  --brand-subtle:       #EDF2FF;
+  --brand-border:       #C9D7FF;
+  --overlay-backdrop:   rgba(12, 16, 29, .58);
+
+  /* ── Spacing (4px grid) ──────────────────────────────────────── */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  20px;
+  --space-6:  24px;
+  --space-8:  32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* ── Radius ──────────────────────────────────────────────────── */
+  --radius-xs:   8px;
+  --radius-sm:   12px;
+  --radius-md:   17px;
+  --radius-lg:   22px;
+  --radius-xl:   28px;
+  --radius-pill: 9999px;
+
+  /* ── Elevation — softened for calm, airy feel ────────────────── */
+  --shadow-xs:    0 1px 2px rgba(23, 25, 35, .035);
+  --shadow-sm:    0 2px 8px rgba(23, 25, 35, .045);
+  --shadow-md:    0 6px 20px rgba(23, 25, 35, .07);
+  --shadow-lg:    0 16px 44px rgba(14, 16, 30, .14);
+  --shadow-float: 0 10px 30px rgba(21, 34, 70, .12), 0 2px 8px rgba(21, 34, 70, .05);
+
+  /* ── Motion ──────────────────────────────────────────────────── */
+  --dur-instant:  100ms;
+  --dur-quick:    180ms;
+  --dur-standard: 260ms;
+  --dur-page:     400ms;
+  --ease-out:     cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in:      cubic-bezier(0.4, 0, 1, 1);
+  --ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ── Typography ──────────────────────────────────────────────── */
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+
+  /* ── Layout ──────────────────────────────────────────────────── */
+  --header-height:        54px;
+  --mobile-nav-height:    68px;    /* taller to accommodate the raised + */
+  --rail-width:           76px;
+  --sidebar-width:        244px;
+  --right-rail-width:     316px;
+  --feed-max-width:       640px;
+  --feed-wide-max-width:  920px;
+  --frame-max-width:      1240px;
+  --section-gap:          12px;
+
+  --chrome-blur: saturate(150%) blur(18px);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg:               #08090D;
+  --surface:          #11131A;
+  --surface-elevated: #191C25;
+  --surface-soft:     #151821;
+  --surface-strong:   #1F2430;
+
+  --ink:            #F0F2F8;
+  --ink-strong:     #FFFFFF;
+  --on-blue:        #FFFFFF;
+  --text-secondary: #A7AEC0;
+  --text-muted:     #7E879B;
+
+  --hairline:          #262B36;
+  --subtle-fill:       #1A1E28;
+  --subtle-fill-hover: #242A37;
+  --brand-subtle:      #17264C;
+  --brand-border:      #2D4B91;
+  --brand-blue-soft:   #1A2B53;
+  --overlay-backdrop:  rgba(0, 0, 0, .76);
+
+  --shadow-xs:    0 1px 2px rgba(0, 0, 0, .2);
+  --shadow-sm:    0 2px 10px rgba(0, 0, 0, .24);
+  --shadow-md:    0 8px 22px rgba(0, 0, 0, .32);
+  --shadow-lg:    0 18px 48px rgba(0, 0, 0, .44);
+  --shadow-float: 0 12px 32px rgba(0, 0, 0, .44), 0 2px 8px rgba(0, 0, 0, .26);
+}
+
+@media (max-width: 359px) {
+  :root {
+    --header-height: 50px;
+    --mobile-nav-height: 64px;
+  }
+}

@@ -1,0 +1,278 @@
+/* ============================================================================
+   DOMANE A11Y — screen-reader utilities, skip link, focus rings, contrast
+   ============================================================================ */
+
+/* ═══════════════════════════════════════════════════════════════════
+   SCREEN-READER-ONLY
+   ═══════════════════════════════════════════════════════════════════ */
+
+.sr-only {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.sr-only-focusable:not(:focus):not(:focus-within) {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.sr-only-focusable:focus,
+.sr-only-focusable:focus-within {
+  position: fixed !important;
+  top: 12px !important;
+  left: 12px !important;
+  width: auto !important;
+  height: auto !important;
+  padding: 10px 16px !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  clip: auto !important;
+  white-space: normal !important;
+  background-color: var(--brand-blue) !important;
+  color: var(--on-blue) !important;
+  border-radius: var(--radius-pill) !important;
+  font-weight: 700 !important;
+  font-size: 0.875rem !important;
+  z-index: 200 !important;
+  box-shadow: var(--shadow-lg) !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   SKIP LINK
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Skip link is never painted. It stays in the DOM for screen-reader
+   rotor/landmark users but is clipped to nothing, so it can never flash
+   over the header on any device or focus state. */
+.skip-link,
+.skip-link:focus,
+.skip-link:focus-visible {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  clip-path: inset(50%) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Programmatic focus target — no ring flash on <main> */
+#page-main:focus,
+#page-main:focus-visible {
+  outline: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   FOCUS RINGS — universally consistent, visible on every surface
+   ═══════════════════════════════════════════════════════════════════ */
+
+:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 3px;
+  border-radius: inherit;
+}
+
+/* Ensure interactive components show focus on keyboard nav */
+.btn-pill:focus-visible,
+.chip-pill:focus-visible,
+.mode-tab:focus-visible,
+.pill-nav__btn:focus-visible,
+.sidebar-nav__item:focus-visible,
+.icon-action-btn:focus-visible,
+.post-action-pill:focus-visible,
+.post-more-btn:focus-visible,
+.story-tile:focus-visible,
+.option-row:focus-visible,
+.highlight-pill:focus-visible,
+.poll-option:focus-visible,
+.story-poll-btn:focus-visible,
+.story-reaction-btn:focus-visible,
+.confirm-dialog__btn:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 3px;
+}
+
+/* Dark mode: brighter ring for visibility on dark surfaces */
+[data-theme="dark"] :focus-visible,
+[data-theme="dark"] .btn-pill:focus-visible,
+[data-theme="dark"] .chip-pill:focus-visible,
+[data-theme="dark"] .mode-tab:focus-visible,
+[data-theme="dark"] .pill-nav__btn:focus-visible,
+[data-theme="dark"] .sidebar-nav__item:focus-visible,
+[data-theme="dark"] .icon-action-btn:focus-visible,
+[data-theme="dark"] .post-action-pill:focus-visible,
+[data-theme="dark"] .story-tile:focus-visible,
+[data-theme="dark"] .option-row:focus-visible,
+[data-theme="dark"] .highlight-pill:focus-visible,
+[data-theme="dark"] .poll-option:focus-visible,
+[data-theme="dark"] .confirm-dialog__btn:focus-visible {
+  outline-color: #7A9EFF;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   MAIN CONTENT FOCUS
+   ═══════════════════════════════════════════════════════════════════ */
+
+#page-main:focus {
+  outline: none;
+}
+
+#page-main:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: -2px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   ARIA STATE VISUAL FEEDBACK
+   ═══════════════════════════════════════════════════════════════════ */
+
+[aria-pressed="true"]:not(.chip-pill):not(.mode-tab) {
+  font-weight: 700;
+}
+
+[aria-disabled="true"],
+:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+[aria-busy="true"] {
+  cursor: progress;
+  pointer-events: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   HIGH CONTRAST MODE (prefers-contrast: more)
+   ═══════════════════════════════════════════════════════════════════ */
+
+@media (prefers-contrast: more) {
+  :root {
+    --text-secondary: rgba(10, 10, 10, 0.85);
+    --text-muted: rgba(10, 10, 10, 0.7);
+    --hairline: rgba(10, 10, 10, 0.35);
+    --brand-border: rgba(31, 91, 255, 0.6);
+  }
+
+  [data-theme="dark"] {
+    --text-secondary: rgba(248, 248, 248, 0.9);
+    --text-muted: rgba(248, 248, 248, 0.75);
+    --hairline: rgba(248, 248, 248, 0.35);
+    --brand-border: rgba(122, 158, 255, 0.7);
+  }
+
+  .btn-pill--outline,
+  .btn-pill--subtle,
+  .chip-pill,
+  .soft-input,
+  .soft-textarea {
+    border-width: 2px;
+  }
+
+  .post-card,
+  .right-card,
+  .surface-card {
+    border-width: 2px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   FORCED COLORS MODE (Windows High Contrast)
+   ═══════════════════════════════════════════════════════════════════ */
+
+@media (forced-colors: active) {
+  .btn-pill,
+  .chip-pill,
+  .mode-tab,
+  .pill-nav__btn,
+  .sidebar-nav__item,
+  .soft-input,
+  .soft-textarea,
+  .post-card,
+  .right-card,
+  .surface-card,
+  .avatar {
+    border: 1px solid ButtonBorder;
+  }
+
+  .btn-pill--primary {
+    background: ButtonText;
+    color: ButtonFace;
+  }
+
+  .avatar {
+    forced-color-adjust: none;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  :focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
+
+  .verified-badge,
+  .icon-badge,
+  .story-add-badge,
+  .story-lock-badge {
+    forced-color-adjust: none;
+    background: LinkText;
+    color: Canvas;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   REDUCED TRANSPARENCY (backdrop-filter off)
+   ═══════════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-transparency: reduce) {
+  .top-header,
+  .pill-nav,
+  .story-viewer__poll {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   SELECTION — high visibility
+   ═══════════════════════════════════════════════════════════════════ */
+
+::selection {
+  background-color: rgba(31, 91, 255, 0.28);
+  color: var(--ink-strong);
+}
+
+[data-theme="dark"] ::selection {
+  background-color: rgba(122, 158, 255, 0.4);
+  color: #FFFFFF;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   LIVE REGION — announce changes politely
+   ═══════════════════════════════════════════════════════════════════ */
+
+[aria-live] {
+  /* No visual style — aria-live is invisible */
+}

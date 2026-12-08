@@ -1,0 +1,152 @@
+/* ============================================================================
+   DOMANE MOTION — tokens in tokens.css; this file defines utility animations
+   Every animation honors prefers-reduced-motion via guard at bottom of file
+   ============================================================================ */
+
+/* ── Keyframes ─────────────────────────────────────────────────── */
+
+@keyframes domane-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes domane-fade-out {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+@keyframes domane-enter-up {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes domane-enter-down {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes domane-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes domane-backdrop-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes domane-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes domane-scale-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes domane-pulse {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 0.78; }
+}
+
+@keyframes domane-story-breathe {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.72; }
+}
+
+@keyframes domane-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* ── Utility classes ───────────────────────────────────────────── */
+
+.u-enter-up {
+  animation: domane-enter-up var(--dur-standard) var(--ease-out) both;
+}
+
+.u-enter-down {
+  animation: domane-enter-down var(--dur-standard) var(--ease-out) both;
+}
+
+.u-fade-in {
+  animation: domane-fade-in var(--dur-standard) var(--ease-out) both;
+}
+
+.u-scale-in {
+  animation: domane-scale-in var(--dur-quick) var(--ease-out) both;
+}
+
+/* Stagger helper: apply to direct children of a list */
+.u-stagger > * {
+  animation: domane-enter-up var(--dur-standard) var(--ease-out) both;
+}
+.u-stagger > *:nth-child(1) { animation-delay: 0ms; }
+.u-stagger > *:nth-child(2) { animation-delay: 40ms; }
+.u-stagger > *:nth-child(3) { animation-delay: 80ms; }
+.u-stagger > *:nth-child(4) { animation-delay: 120ms; }
+.u-stagger > *:nth-child(5) { animation-delay: 160ms; }
+
+/* Skeleton pulse */
+.u-pulse {
+  animation: domane-pulse 1.3s ease-in-out infinite;
+}
+
+/* Spinner (only when unavoidable — prefer skeletons) */
+.u-spin {
+  animation: domane-spin 0.9s linear infinite;
+}
+
+/* ── Reduced-motion guard (mandatory) ──────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .u-enter-up,
+  .u-enter-down,
+  .u-fade-in,
+  .u-scale-in,
+  .u-stagger > * {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
