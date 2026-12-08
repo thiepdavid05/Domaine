@@ -1,0 +1,117 @@
+/* ============================================================================
+   DOMANE RICH TEXT — mentions, hashtags, links inside post bodies
+   ============================================================================ */
+
+/* ── Mention (links to profile) ────────────────────────────── */
+
+.rich-mention {
+  color: var(--brand-blue);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 3px;
+  transition: background-color var(--dur-quick) var(--ease-out);
+}
+
+.rich-mention:hover {
+  background-color: var(--brand-subtle);
+}
+
+.rich-mention:active {
+  background-color: var(--brand-border);
+}
+
+.rich-mention:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+/* ── Hashtag (links to search) ─────────────────────────────── */
+
+.rich-hashtag {
+  color: var(--accent-violet);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 3px;
+  transition: background-color var(--dur-quick) var(--ease-out);
+}
+
+.rich-hashtag:hover {
+  background-color: rgba(128, 87, 232, 0.1);
+}
+
+.rich-hashtag:active {
+  background-color: rgba(128, 87, 232, 0.18);
+}
+
+.rich-hashtag:focus-visible {
+  outline: 2px solid var(--accent-violet);
+  outline-offset: 2px;
+}
+
+/* ── Auto-linked URL ──────────────────────────────────────── */
+
+.rich-link {
+  color: var(--brand-blue);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+  word-break: break-word;
+  transition: color var(--dur-quick) var(--ease-out);
+}
+
+.rich-link:hover {
+  color: var(--brand-blue-hover);
+  text-decoration-thickness: 2px;
+}
+
+.rich-link:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 2px;
+}
+
+/* ── Dark mode ────────────────────────────────────────────── */
+
+[data-theme="dark"] .rich-mention {
+  color: #AFC4FF;
+}
+
+[data-theme="dark"] .rich-mention:hover {
+  background-color: rgba(175, 196, 255, 0.12);
+}
+
+[data-theme="dark"] .rich-hashtag {
+  color: #BBA7FF;
+}
+
+[data-theme="dark"] .rich-hashtag:hover {
+  background-color: rgba(187, 167, 255, 0.12);
+}
+
+[data-theme="dark"] .rich-link {
+  color: #AFC4FF;
+}
+
+[data-theme="dark"] .rich-link:hover {
+  color: #C9D7FF;
+}
+
+/* ── Reduced motion ───────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .rich-mention,
+  .rich-hashtag,
+  .rich-link {
+    transition: none;
+  }
+}
+
+/* ── High contrast ────────────────────────────────────────── */
+
+@media (prefers-contrast: more) {
+  .rich-mention,
+  .rich-hashtag,
+  .rich-link {
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+  }
+}

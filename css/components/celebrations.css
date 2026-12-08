@@ -1,0 +1,270 @@
+/* ============================================================================
+   DOMANE CELEBRATIONS — publish burst + logo easter egg + signup welcome
+   ============================================================================ */
+
+/* ── Full-screen overlay (publish) ─────────────────────────── */
+
+.celebration-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.celebration-pulse {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(31, 91, 255, 0.42) 0%,
+    rgba(31, 91, 255, 0.12) 40%,
+    transparent 72%
+  );
+  transform: translate(-50%, -50%);
+  animation: celebration-pulse 720ms var(--ease-out) forwards;
+  will-change: width, height, opacity;
+}
+
+@keyframes celebration-pulse {
+  0% { width: 20px; height: 20px; opacity: 0.9; }
+  60% { opacity: 0.5; }
+  100% { width: 180px; height: 180px; opacity: 0; }
+}
+
+.celebration-particle {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--celebration-color, var(--brand-blue));
+  transform: translate(-50%, -50%);
+  animation: celebration-particle 820ms var(--ease-out) forwards;
+  will-change: transform, opacity;
+}
+
+@keyframes celebration-particle {
+  0% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  40% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(calc(-50% + var(--dx, 40px)), calc(-50% + var(--dy, -40px))) scale(0.3);
+  }
+}
+
+/* ── Logo spin easter egg ─────────────────────────────────── */
+
+.top-header__logo.is-spinning img {
+  animation: logo-easter-spin 800ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes logo-easter-spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.logo-easter-egg-tooltip {
+  position: fixed;
+  padding: 9px 16px;
+  border-radius: var(--radius-pill);
+  background: #171B27;
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0;
+  transform: translate(-50%, -6px);
+  transition:
+    opacity 240ms var(--ease-out),
+    transform 240ms var(--ease-out);
+  box-shadow: var(--shadow-md);
+}
+
+[data-theme="dark"] .logo-easter-egg-tooltip {
+  background: #F4F6FC;
+  color: #151923;
+}
+
+.logo-easter-egg-tooltip.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SIGNUP WELCOME CELEBRATION
+   ═══════════════════════════════════════════════════════════════ */
+
+.signup-celebration {
+  position: fixed;
+  inset: 0;
+  background: #0A0A0A;
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  z-index: 9999;
+  animation: signup-celebration-fade-in 320ms var(--ease-out) both;
+}
+
+@keyframes signup-celebration-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.signup-celebration__particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.signup-particle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1F5BFF;
+  transform-origin: center;
+  transform: rotate(calc(360deg / var(--total) * var(--i))) translateY(-24px);
+  animation: signup-particle-burst 1600ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-delay: calc(var(--i) * 20ms);
+  will-change: transform, opacity;
+}
+
+.signup-particle:nth-child(3n) {
+  background: #8057E8;
+}
+
+.signup-particle:nth-child(4n) {
+  background: #FFFFFF;
+  width: 6px;
+  height: 6px;
+}
+
+@keyframes signup-particle-burst {
+  0% {
+    opacity: 1;
+    transform: rotate(calc(360deg / var(--total) * var(--i))) translateY(-24px) scale(1);
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(calc(360deg / var(--total) * var(--i))) translateY(-280px) scale(0.4);
+  }
+}
+
+.signup-celebration__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 420px;
+  padding: 24px;
+  text-align: center;
+  animation: signup-content-rise 700ms var(--ease-out) both;
+}
+
+@keyframes signup-content-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.signup-celebration__mark {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 24px;
+  border-radius: var(--radius-lg);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: signup-mark-pulse 1400ms var(--ease-out) 300ms both;
+}
+
+@keyframes signup-mark-pulse {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.08); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+.signup-celebration__mark img {
+  width: 40px;
+  height: 40px;
+  filter: brightness(0) invert(1);
+}
+
+.signup-celebration__title {
+  font-size: 2rem;
+  line-height: 1.15;
+  font-weight: 780;
+  letter-spacing: -0.03em;
+  color: #FFFFFF;
+  margin: 0 0 12px;
+}
+
+.signup-celebration__sub {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0;
+}
+
+.signup-celebration__sub strong {
+  color: #FFFFFF;
+  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.95em;
+  padding: 2px 8px;
+  border-radius: var(--radius-xs);
+  background: rgba(31, 91, 255, 0.18);
+  border: 1px solid rgba(31, 91, 255, 0.4);
+}
+
+/* ── Reduced motion ─────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .celebration-pulse,
+  .celebration-particle {
+    animation-duration: 200ms !important;
+  }
+
+  .top-header__logo.is-spinning img {
+    animation: none !important;
+  }
+
+  .logo-easter-egg-tooltip {
+    transition: opacity 100ms linear;
+    transform: translate(-50%, 0);
+  }
+
+  .signup-celebration {
+    animation: none !important;
+  }
+
+  .signup-celebration__inner {
+    animation: none !important;
+  }
+
+  .signup-celebration__mark {
+    animation: none !important;
+  }
+
+  .signup-particle {
+    display: none !important;
+  }
+}

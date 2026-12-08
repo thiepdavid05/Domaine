@@ -1,0 +1,677 @@
+/* ============================================================================
+   DOMANE POST CARD — Discover-style + full-width mobile + views restored
+   ═══════════════════════════════════════════════════════════════════════════
+   - Mobile (≤599px): edge-to-edge cards, no radius, no side gutters
+   - Actions: 3 buttons with generous spacing + views badge on the right
+   - Floating bookmark on media, floating audience chip on media
+   - Comments preview stays out of the card (button opens the modal)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.post-card {
+  position: relative;
+  width: 100%;
+  background: var(--surface);
+  border-radius: 20px;
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: box-shadow var(--dur-quick) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .post-card:hover {
+    box-shadow: var(--shadow-md);
+  }
+}
+
+/* ── Resonance / collaboration banner ──────────────────────── */
+
+.post-context-banner {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  width: 100%;
+  text-align: left;
+  background: var(--surface-soft);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.post-context-banner--resonance {
+  color: var(--accent-violet);
+}
+
+.post-context-banner--collab {
+  color: var(--ink);
+}
+
+.post-context-banner a {
+  text-decoration: underline;
+  color: inherit;
+}
+
+/* ── Header ─────────────────────────────────────────────────── */
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px 10px;
+}
+
+.post-header__avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+}
+
+.post-header__meta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.post-header__name {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.post-header__sub {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.post-more-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  transition: background-color var(--dur-quick) var(--ease-out);
+}
+
+.post-more-btn:hover {
+  background: var(--subtle-fill);
+  color: var(--ink);
+}
+
+/* ── Media ─────────────────────────────────────────────────── */
+
+.post-media {
+  position: relative;
+  width: 100%;
+  background: var(--surface-strong);
+  overflow: hidden;
+}
+
+.post-media__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: var(--post-media-aspect, 5 / 4);
+  background: var(--surface-strong);
+  overflow: hidden;
+}
+
+.post-media__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 260ms var(--ease-out);
+  display: block;
+}
+
+.post-media__img.is-loaded { opacity: 1; }
+.post-media__img.is-error { opacity: 0; pointer-events: none; }
+
+.post-media__skeleton {
+  position: absolute;
+  inset: 0;
+  background: var(--subtle-fill-hover);
+  animation: domane-pulse 1.3s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.post-media__skeleton.is-hidden { display: none; }
+
+.post-media__error {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  background: var(--surface-strong);
+  z-index: 2;
+}
+
+.post-media__error[hidden] { display: none; }
+
+/* ── Floating overlays on media ─────────────────────────────── */
+
+.post-media__bookmark {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  z-index: 5;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  transition: background-color var(--dur-quick) var(--ease-out),
+              transform var(--dur-quick) var(--ease-out);
+}
+
+.post-media__bookmark:hover {
+  background: #FFFFFF;
+  transform: scale(1.05);
+}
+
+.post-media__bookmark:active { transform: scale(0.94); }
+.post-media__bookmark.is-saved {
+  background: var(--brand-blue);
+  color: var(--on-blue);
+}
+
+.post-media__audience {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.post-media__audience--residents {
+  background: var(--brand-blue);
+  color: var(--on-blue);
+}
+
+/* ── Body ─────────────────────────────────────────────────── */
+
+.post-text-wrap {
+  padding: 12px 16px 4px;
+}
+
+.post-text-wrap--caption {
+  padding: 12px 16px 4px;
+}
+
+.post-clamp {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.post-clamp.is-clamped {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 5;
+  line-clamp: 5;
+  overflow: hidden;
+}
+
+.post-caption__handle {
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.post-see-more {
+  margin-top: 4px;
+  padding: 3px 0;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--brand-blue);
+  background: none;
+}
+
+.post-see-more[hidden] { display: none; }
+
+/* ── Link card ─────────────────────────────────────────────── */
+
+.post-link-card {
+  margin: 10px 16px 4px;
+  padding: 12px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ── Poll (modern gauge) ──────────────────────────────────── */
+
+.post-poll--v3 {
+  padding: 10px 16px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.poll-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 14px;
+  border: 1.5px solid var(--hairline);
+  background: var(--surface);
+  overflow: hidden;
+  text-align: left;
+  transition:
+    border-color 200ms var(--ease-out),
+    transform 200ms var(--ease-out),
+    background-color 200ms var(--ease-out);
+}
+
+.poll-row:hover {
+  border-color: var(--brand-border);
+  background: var(--surface-soft);
+}
+
+.poll-row:active {
+  transform: scale(0.99);
+}
+
+/* Radio circle */
+
+.poll-row__radio {
+  position: relative;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--text-muted);
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    border-color 200ms var(--ease-out),
+    background-color 200ms var(--ease-out);
+}
+
+.poll-row__radio::after {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--surface);
+  transform: scale(0);
+  transition: transform 200ms var(--ease-spring);
+}
+
+.poll-row.is-chosen .poll-row__radio {
+  border-color: var(--brand-blue);
+  background: var(--brand-blue);
+}
+
+.poll-row.is-chosen .poll-row__radio::after {
+  transform: scale(1);
+}
+
+/* Label */
+
+.poll-row__label {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: font-weight 200ms var(--ease-out);
+}
+
+.poll-row.is-lead .poll-row__label,
+.poll-row.is-chosen .poll-row__label {
+  font-weight: 700;
+}
+
+.poll-row__check {
+  display: inline-flex;
+  color: var(--brand-blue);
+  flex-shrink: 0;
+}
+
+/* Percentage */
+
+.poll-row__pct {
+  position: relative;
+  z-index: 1;
+  font-size: 0.875rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  letter-spacing: -0.01em;
+  transition: color 200ms var(--ease-out);
+}
+
+.poll-row.is-lead .poll-row__pct,
+.poll-row.is-chosen .poll-row__pct {
+  color: var(--brand-blue);
+}
+
+/* Fill bar */
+
+.poll-row__fill {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-radius: 12px 0 0 12px;
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--brand-blue) 12%, transparent),
+    color-mix(in srgb, var(--brand-blue) 4%, transparent));
+  transition: width 600ms cubic-bezier(0.34, 1, 0.64, 1);
+  pointer-events: none;
+}
+
+.poll-row.is-lead .poll-row__fill {
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--brand-blue) 22%, transparent),
+    color-mix(in srgb, var(--brand-blue) 6%, transparent));
+}
+
+.poll-row.is-chosen {
+  border-color: var(--brand-blue);
+  background: color-mix(in srgb, var(--brand-blue) 4%, var(--surface));
+}
+
+.poll-row.is-chosen .poll-row__fill {
+  background: linear-gradient(90deg,
+    color-mix(in srgb, var(--brand-blue) 16%, transparent),
+    color-mix(in srgb, var(--brand-blue) 5%, transparent));
+}
+
+/* Footer */
+
+.poll-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.poll-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.7rem;
+}
+
+.poll-legend i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.poll-legend .lv-high { background: var(--accent-green, #239B70); }
+.poll-legend .lv-mid  { background: var(--brand-blue); }
+.poll-legend .lv-low  { background: var(--accent-orange, #E58A36); }
+.poll-legend .lv-min  { background: var(--accent-red, #E35B62); }
+
+/* ── Reaction tray (expandable, kept) ──────────────────────── */
+
+.reaction-tray {
+  margin: 6px 16px 4px;
+  padding: 8px;
+  border-radius: 20px;
+  background: var(--surface);
+  border: 1px solid var(--brand-border);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-evenly;
+  gap: 4px;
+}
+
+.reaction-tray__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--subtle-fill);
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.reaction-tray__btn.is-active {
+  background: var(--brand-blue);
+  color: var(--on-blue);
+}
+
+/* ── Actions row: 3 buttons left + views right ────────────── */
+
+.post-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px 12px;
+}
+
+.post-actions__group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+  min-width: 0;
+}
+
+.post-act {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  transition:
+    background-color var(--dur-quick) var(--ease-out),
+    color var(--dur-quick) var(--ease-out),
+    transform var(--dur-quick) var(--ease-out);
+}
+
+.post-act:hover {
+  background: var(--subtle-fill);
+  color: var(--ink);
+}
+
+.post-act:active {
+  transform: scale(0.94);
+}
+
+.post-act.is-active {
+  color: var(--reaction-heart, #F0456F);
+}
+
+.post-act.is-active:hover {
+  background: color-mix(in srgb, var(--reaction-heart, #F0456F) 10%, transparent);
+}
+
+.post-act__icon {
+  display: inline-flex;
+  height: 22px;
+  align-items: center;
+}
+
+.post-act__num {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1;
+}
+
+.post-act__num.is-zero {
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Views link (right side, muted) */
+
+.post-actions__views {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: var(--text-muted);
+  font-size: 0.78rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+  transition: background-color var(--dur-quick) var(--ease-out),
+              color var(--dur-quick) var(--ease-out);
+}
+
+.post-actions__views:hover {
+  background: var(--subtle-fill);
+  color: var(--text-secondary);
+}
+
+.post-actions__views svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MOBILE — full-width edge-to-edge cards
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (max-width: 599px) {
+  .home-feed-list {
+    padding: 8px 0 96px;
+    gap: 8px;
+  }
+
+  .post-card {
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+    box-shadow: none;
+    margin: 0;
+    background: var(--surface);
+  }
+
+  .post-card:hover {
+    box-shadow: none;
+  }
+
+  /* Header + body + actions get a bit more horizontal breathing room on
+     edge-to-edge mobile so text doesn't touch the screen edge */
+  .post-header {
+    padding: 14px 16px 10px;
+  }
+
+  .post-text-wrap {
+    padding: 12px 16px 4px;
+  }
+
+  .post-actions {
+    padding: 6px 8px 12px;
+  }
+
+  .post-act {
+    padding: 10px 12px;
+  }
+
+  .post-actions__views {
+    padding: 10px 10px;
+  }
+
+  .post-poll--v3 {
+    padding: 10px 16px 12px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TABLET+ — rounded cards with breathing room
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (min-width: 600px) {
+  .home-feed-list {
+    padding: 4px 0 32px;
+    gap: 16px;
+  }
+}
+
+/* ── Reduced motion ───────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .post-media__img {
+    transition: none;
+    opacity: 1;
+  }
+  .post-media__skeleton {
+    animation: none;
+    opacity: 0.35;
+  }
+  .poll-row,
+  .poll-row__radio,
+  .poll-row__radio::after,
+  .poll-row__fill,
+  .poll-row__pct {
+    transition: none !important;
+  }
+}

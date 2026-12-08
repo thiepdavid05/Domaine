@@ -1,0 +1,445 @@
+/* ============================================================================
+   DOMANE BUTTONS + PILLS + AVATARS — touch targets 44px minimum
+   Pseudo-element hit area expansion (keeps visual density,
+   achieves WCAG AAA 44×44 touch targets)
+   ============================================================================ */
+
+/* ── Base pill button ─────────────────────────────────────── */
+
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  flex-shrink: 0;
+  position: relative;
+  transition: transform 0.12s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+
+/* Expand touch target vertically to 44px without visual change */
+.btn-pill::before {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+  pointer-events: auto;
+}
+
+.btn-pill:active {
+  transform: scale(0.96);
+}
+
+.btn-pill:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-pill:disabled::before {
+  pointer-events: none;
+}
+
+.btn-pill--primary {
+  background-color: var(--brand-blue);
+  color: var(--on-blue);
+  box-shadow: var(--shadow-xs);
+}
+
+.btn-pill--outline {
+  background-color: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+}
+
+.btn-pill--subtle {
+  background-color: var(--subtle-fill);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+}
+
+.btn-pill--sm {
+  padding: 6px 13px;
+  font-size: 0.78rem;
+}
+
+/* Small pill needs more vertical expansion to reach 44px */
+.btn-pill--sm::before {
+  inset: -7px 0;
+}
+
+/* ── Filter strip ─────────────────────────────────────────── */
+
+.filter-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 16px;
+  background-color: var(--surface);
+  scrollbar-width: none;
+}
+
+.filter-strip::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Chip pill ────────────────────────────────────────────── */
+
+.chip-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--subtle-fill);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  position: relative;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+/* Expand vertical touch target to 44px */
+.chip-pill::before {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+  pointer-events: auto;
+}
+
+.chip-pill.is-active {
+  background-color: var(--brand-blue);
+  border-color: var(--brand-blue);
+  color: var(--on-blue);
+  font-weight: 600;
+  box-shadow: var(--shadow-xs);
+}
+
+.chip-pill.is-ink-active {
+  background-color: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+  font-weight: 600;
+}
+
+/* ── Mode tabs ────────────────────────────────────────────── */
+
+.mode-tabs {
+  display: flex;
+  width: 100%;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.mode-tab {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 11px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  min-height: 44px;
+  position: relative;
+}
+
+.mode-tab.is-active {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.mode-tab__bar {
+  width: 56%;
+  height: 2.5px;
+  margin-top: 9px;
+  border-radius: var(--radius-pill);
+  background-color: transparent;
+}
+
+.mode-tab.is-active .mode-tab__bar {
+  background-color: var(--brand-blue);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   AVATARS
+   ═══════════════════════════════════════════════════════════════ */
+
+.avatar {
+  border-radius: 50%;
+  background-color: var(--ink);
+  color: var(--surface);
+  border: 1px solid var(--hairline);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-xs);
+  position: relative;
+}
+
+.avatar--own {
+  background-color: var(--brand-blue);
+  color: var(--on-blue);
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Blur-up fade-in for photo avatars */
+.avatar--img img {
+  opacity: 0;
+  transition: opacity 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.avatar--img img.is-loaded {
+  opacity: 1;
+}
+
+/* Fallback initials when image fails to load */
+.avatar-fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  background-color: var(--ink);
+  color: var(--surface);
+}
+
+[data-theme="dark"] .avatar-fallback {
+  background-color: var(--subtle-fill);
+  color: var(--ink);
+}
+
+/* Verified badge */
+.verified-badge {
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background-color: var(--brand-blue);
+  color: var(--on-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+/* Audience pill */
+.audience-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.audience-pill--public {
+  background-color: var(--subtle-fill);
+  color: var(--text-secondary);
+  border: 1px solid var(--hairline);
+}
+
+.audience-pill--residents {
+  background-color: var(--brand-subtle);
+  color: var(--brand-blue);
+  border: 1px solid var(--brand-border);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   INPUTS
+   ═══════════════════════════════════════════════════════════════ */
+
+.soft-input {
+  width: 100%;
+  padding: 11px 16px;
+  border-radius: var(--radius-pill);
+  background-color: var(--subtle-fill);
+  border: 1px solid transparent;
+  color: var(--ink);
+  font-size: 0.9rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.soft-input::placeholder {
+  color: var(--text-muted);
+}
+
+.soft-input:focus {
+  outline: none;
+  background-color: var(--surface);
+  border-color: var(--brand-blue);
+}
+
+.soft-textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background-color: var(--subtle-fill);
+  border: 1px solid var(--hairline);
+  color: var(--ink);
+  font-size: 0.92rem;
+  resize: vertical;
+  min-height: 96px;
+}
+
+.soft-textarea:focus {
+  outline: none;
+  background-color: var(--surface);
+  border-color: var(--brand-blue);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TOGGLE SWITCH
+   ═══════════════════════════════════════════════════════════════ */
+
+.toggle-switch {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  border-radius: var(--radius-pill);
+  background-color: var(--subtle-fill-hover);
+  border: 1px solid var(--hairline);
+  flex-shrink: 0;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+/* Expand touch target to 44px tall */
+.toggle-switch::before {
+  content: '';
+  position: absolute;
+  inset: -9px -4px;
+  pointer-events: auto;
+}
+
+.toggle-switch.is-on {
+  background-color: var(--brand-blue);
+  border-color: var(--brand-blue);
+}
+
+.toggle-switch__knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: var(--brand-white);
+  box-shadow: var(--shadow-xs);
+  transition: transform 0.18s ease;
+}
+
+.toggle-switch.is-on .toggle-switch__knob {
+  transform: translateX(20px);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   TOUCH TARGET EXPANSION FOR CROSS-FILE COMPONENTS
+   ═══════════════════════════════════════════════════════════════ */
+
+/* Post action pills (defined in post-card.css) */
+.post-action-pill {
+  position: relative;
+}
+
+.post-action-pill::before {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+  pointer-events: auto;
+}
+
+/* Post more button (36×36 → 44×44 effective) */
+.post-more-btn {
+  position: relative;
+}
+
+.post-more-btn::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  pointer-events: auto;
+}
+
+/* Icon action buttons (38×38 → 44×44 effective) */
+.icon-action-btn {
+  position: relative;
+}
+
+.icon-action-btn::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  pointer-events: auto;
+}
+
+/* Comment more button (28×28 → 44×44 effective) */
+.comment-more-btn {
+  position: relative;
+}
+
+.comment-more-btn::before {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  pointer-events: auto;
+}
+
+/* Comment action text links */
+.comment-row__actions button {
+  position: relative;
+  min-height: 32px;
+}
+
+.comment-row__actions button::before {
+  content: '';
+  position: absolute;
+  inset: -6px 0;
+  pointer-events: auto;
+}
+
+/* Post views readout */
+.post-views-readout {
+  position: relative;
+}
+
+.post-views-readout::before {
+  content: '';
+  position: absolute;
+  inset: -6px -4px;
+  pointer-events: auto;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   REDUCED MOTION
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-pill:active,
+  .chip-pill:active {
+    transform: none;
+  }
+
+  .avatar--img img {
+    transition: none;
+    opacity: 1;
+  }
+}

@@ -1,0 +1,40 @@
+/* Soft solid-fill pulsing skeleton placeholders (zero gradients) */
+@keyframes domanePulse {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.78;
+  }
+}
+
+.skel {
+  background-color: var(--subtle-fill-hover);
+  animation: domanePulse 1.3s ease-in-out infinite;
+}
+
+.skel--circle {
+  border-radius: 50%;
+}
+
+.skel--pill {
+  border-radius: var(--radius-pill);
+}
+
+.skel--rect {
+  border-radius: var(--radius-sm);
+}
+
+.skel-card {
+  background-color: var(--surface);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.skel-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}

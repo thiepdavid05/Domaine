@@ -1,0 +1,527 @@
+/* ============================================================================
+   DOMANE POLISH LAYER — consumption-only
+   ════════════════════════════════════════════════════════════════════════════
+   PHASE 8: header section stripped — header.css is now the sole authority.
+   All remaining rules are component polish that consumes tokens (never
+   redefines them).
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+body {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ── Feed surfaces ────────────────────────────────────────────── */
+
+.app-shell {
+  background: var(--bg);
+}
+
+.surface-card,
+.right-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.surface-band {
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.section-break {
+  height: 10px;
+  background: transparent;
+  border: 0;
+}
+
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+}
+
+.post-header {
+  padding: 14px 14px 11px;
+  gap: 11px;
+}
+
+.post-header__name {
+  font-size: 0.92rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+.post-header__sub {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.post-text-body {
+  padding: 4px 16px 13px;
+  line-height: 1.58;
+  font-size: 0.94rem;
+}
+
+.post-media {
+  background: var(--surface-strong);
+}
+
+.post-media img {
+  display: block;
+}
+
+.post-actions {
+  padding: 9px 13px 5px;
+  gap: 6px;
+}
+
+.post-action-pill {
+  border-radius: var(--radius-pill);
+  transition:
+    transform var(--dur-quick) var(--ease-out),
+    background-color var(--dur-quick) var(--ease-out),
+    color var(--dur-quick) var(--ease-out);
+}
+
+.post-action-pill:active {
+  transform: scale(0.93);
+}
+
+.post-link-card {
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  border-color: var(--hairline);
+}
+
+.post-more-btn {
+  transition:
+    background-color var(--dur-quick) var(--ease-out),
+    transform var(--dur-quick) var(--ease-out);
+}
+
+.post-more-btn:active {
+  transform: scale(0.92);
+}
+
+.post-poll {
+  gap: 9px;
+}
+
+.poll-option {
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  transition:
+    border-color var(--dur-quick) var(--ease-out),
+    transform var(--dur-quick) var(--ease-out);
+}
+
+.poll-option:active {
+  transform: scale(0.99);
+}
+
+.reaction-tray {
+  background: var(--surface-elevated);
+  border-color: var(--brand-border);
+  box-shadow: var(--shadow-float);
+}
+
+/* ── Stories ───────────────────────────────────────────────────── */
+
+.story-tray {
+  background: var(--surface);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.story-tray__scroll {
+  gap: 16px;
+  padding: 14px 16px 13px;
+}
+
+.story-ring {
+  border: 2.5px solid var(--accent-violet);
+  padding: 3px;
+}
+
+.story-tile.is-unread .story-ring {
+  border-color: var(--accent-pink);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent-pink) 12%, transparent);
+}
+
+.story-ring.is-viewed {
+  border-color: var(--text-muted);
+}
+
+.story-tile__name {
+  font-size: 0.72rem;
+}
+
+[data-theme="dark"] .story-tile.is-unread .story-ring {
+  border-color: #F473A6;
+  box-shadow: 0 0 0 2px rgba(244, 115, 166, .18);
+}
+
+/* ── Navigation (pill nav) ────────────────────────────────────── */
+
+.pill-nav {
+  height: 60px;
+  width: min(calc(100% - 32px), 390px);
+  padding: 0 11px;
+  background: color-mix(in srgb, var(--surface-elevated) 94%, transparent);
+  border: 1px solid color-mix(in srgb, var(--hairline) 82%, transparent);
+  box-shadow: var(--shadow-float);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+}
+
+.pill-nav__btn {
+  width: 48px;
+  min-width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  color: var(--text-secondary);
+  transition:
+    transform var(--dur-quick) var(--ease-out),
+    background-color var(--dur-quick) var(--ease-out),
+    color var(--dur-quick) var(--ease-out);
+}
+
+.pill-nav__btn.is-active {
+  color: var(--brand-blue);
+  background: var(--brand-subtle);
+}
+
+.pill-nav__btn:active {
+  transform: scale(0.9);
+}
+
+.sidebar-nav {
+  gap: 6px;
+}
+
+.sidebar-nav__item {
+  min-height: 46px;
+  border-radius: 14px;
+  color: var(--text-secondary);
+  transition:
+    background-color var(--dur-quick) var(--ease-out),
+    color var(--dur-quick) var(--ease-out),
+    transform var(--dur-quick) var(--ease-out);
+}
+
+.sidebar-nav__item.is-active {
+  color: var(--brand-blue);
+  background: var(--brand-subtle);
+}
+
+.sidebar-nav__item:hover {
+  color: var(--ink);
+  transform: translateX(2px);
+}
+
+.sidebar-cta {
+  min-height: 46px;
+  border-radius: 15px;
+  box-shadow: 0 7px 16px rgba(31, 91, 255, .22);
+}
+
+[data-theme="dark"] .sidebar-nav__item.is-active,
+[data-theme="dark"] .right-card__link,
+[data-theme="dark"] .chip-pill.is-active {
+  color: #AFC4FF;
+}
+
+/* ── Buttons + chips + inputs ─────────────────────────────────── */
+
+.btn-pill {
+  min-height: 38px;
+  border: 1px solid transparent;
+  transition:
+    transform var(--dur-quick) var(--ease-out),
+    box-shadow var(--dur-quick) var(--ease-out),
+    background-color var(--dur-quick) var(--ease-out);
+}
+
+.btn-pill--primary {
+  background: var(--brand-blue);
+  box-shadow: 0 5px 14px rgba(31, 91, 255, .2);
+}
+
+.btn-pill--primary:hover {
+  background: var(--brand-blue-hover);
+  box-shadow: 0 7px 18px rgba(31, 91, 255, .26);
+  transform: translateY(-1px);
+}
+
+.btn-pill--outline,
+.btn-pill--subtle {
+  border-color: var(--hairline);
+  background: var(--surface-elevated);
+}
+
+.chip-pill {
+  background: var(--surface-soft);
+  border-color: var(--hairline);
+  color: var(--text-secondary);
+  transition:
+    transform var(--dur-quick) var(--ease-out),
+    border-color var(--dur-quick) var(--ease-out),
+    background-color var(--dur-quick) var(--ease-out);
+}
+
+.chip-pill.is-active {
+  background: var(--brand-subtle);
+  border-color: var(--brand-border);
+  color: var(--brand-blue);
+  box-shadow: none;
+}
+
+.soft-input,
+.soft-textarea {
+  background: var(--surface-soft);
+  border: 1px solid var(--hairline);
+  color: var(--ink-strong);
+  box-shadow: inset 0 1px 2px rgba(10, 20, 45, .025);
+  transition:
+    border-color var(--dur-quick) var(--ease-out),
+    box-shadow var(--dur-quick) var(--ease-out);
+}
+
+.soft-input:focus,
+.soft-textarea:focus {
+  background: var(--surface-elevated);
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px rgba(31, 91, 255, .12);
+  outline: none;
+}
+
+.soft-input::placeholder,
+.soft-textarea::placeholder {
+  color: var(--text-muted);
+}
+
+[data-theme="dark"] .soft-input,
+[data-theme="dark"] .soft-textarea {
+  background: #0E121A;
+  border-color: #303849;
+  color: #F4F6FC;
+}
+
+[data-theme="dark"] .soft-input:focus,
+[data-theme="dark"] .soft-textarea:focus {
+  background: #111722;
+  border-color: #648BFF;
+  box-shadow: 0 0 0 3px rgba(85, 127, 255, .17);
+}
+
+.mode-tabs {
+  background: var(--surface);
+}
+
+.mode-tab {
+  color: var(--text-muted);
+}
+
+.mode-tab.is-active {
+  color: var(--ink-strong);
+}
+
+.mode-tab__bar {
+  height: 3px;
+}
+
+/* ── Sheets + dialogs + menus ───────────────────────────────── */
+
+.modal-sheet,
+.bottom-sheet,
+.sheet-panel {
+  background: var(--surface-elevated);
+  color: var(--ink);
+  border-color: var(--hairline);
+  box-shadow: var(--shadow-lg);
+}
+
+.right-card {
+  padding: 16px;
+}
+
+.right-card__title {
+  letter-spacing: -0.02em;
+}
+
+.empty-state {
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.empty-state p {
+  color: var(--text-secondary);
+}
+
+.toast-item {
+  background: #171B27;
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, .12);
+  box-shadow: var(--shadow-float);
+}
+
+[data-theme="dark"] .toast-item {
+  background: #F4F6FC;
+  color: #151923;
+}
+
+.avatar {
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .1);
+}
+
+.verified-badge {
+  background: var(--brand-blue);
+}
+
+.post-context-banner--resonance {
+  color: var(--accent-violet);
+}
+
+[data-theme="dark"] .post-context-banner--resonance {
+  color: #BBA7FF;
+}
+
+.post-duration-pill {
+  background: rgba(12, 16, 27, .82);
+  backdrop-filter: blur(8px);
+  color: #FFFFFF;
+}
+
+.story-add-badge,
+.story-lock-badge {
+  background: var(--brand-blue);
+}
+
+/* ── Profile cover button ─────────────────────────────────────── */
+
+.profile-cover-btn {
+  background-color: rgba(10, 10, 10, .82);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, .3);
+}
+
+[data-theme="dark"] .profile-cover-btn {
+  background-color: rgba(255, 255, 255, .14);
+  border-color: rgba(255, 255, 255, .22);
+}
+
+/* ── Dark-mode typography safety ─────────────────────────────── */
+
+[data-theme="dark"] .post-header__name,
+[data-theme="dark"] .post-text-body,
+[data-theme="dark"] .t-title,
+[data-theme="dark"] .t-h1,
+[data-theme="dark"] .t-h2,
+[data-theme="dark"] .t-h3 {
+  color: var(--ink-strong);
+}
+
+[data-theme="dark"] .surface-card,
+[data-theme="dark"] .right-card,
+[data-theme="dark"] .post-card {
+  background: var(--surface);
+  border-color: var(--hairline);
+}
+
+[data-theme="dark"] .poll-option {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+[data-theme="dark"] .post-link-card {
+  background: var(--surface-soft);
+}
+
+[data-theme="dark"] .sidebar-nav__item {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .rail-mini-link,
+[data-theme="dark"] .story-tile__name {
+  color: var(--text-secondary);
+}
+
+[data-theme="dark"] .story-tile.is-unread .story-tile__name {
+  color: var(--ink-strong);
+}
+
+/* ── Native-feel: prevent iOS zoom on input focus ─────────────── */
+
+@media (max-width: 599px) {
+  input,
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   FINAL POLISH LAYER — small refinements, additive only
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Brand-tinted text selection */
+::selection {
+  background: color-mix(in srgb, var(--brand-blue) 22%, transparent);
+  color: inherit;
+}
+
+/* Crisp type + no accidental text zoom on iOS inputs */
+html { text-rendering: optimizeLegibility; }
+input, textarea, select { font-size: max(16px, 1em); }
+
+/* Inputs: soft ring on focus instead of a hard outline */
+.soft-input:focus,
+.soft-textarea:focus {
+  outline: none;
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand-blue) 16%, transparent);
+  transition: box-shadow var(--dur-quick) var(--ease-out), border-color var(--dur-quick) var(--ease-out);
+}
+
+/* Pills: consistent, tactile press + hover lift on pointer devices */
+.chip-pill { transition: background-color 150ms ease, border-color 150ms ease, transform 120ms ease, opacity 150ms ease; }
+.chip-pill:active { transform: scale(0.96); }
+@media (hover: hover) {
+  .btn-pill--primary:hover { filter: brightness(1.06); }
+  .btn-pill--outline:hover { background-color: var(--subtle-fill); }
+}
+
+/* Icon-only buttons keep a comfortable hit area */
+.icon-action-btn,
+.profile-icon-btn { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+
+/* Sticky header: crisp hairline, content never peeks above it */
+.top-header { -webkit-backdrop-filter: none; backdrop-filter: none; }
+
+/* Sheets and menus: smoother entry */
+.sheet-panel { will-change: transform; }
+
+/* Prevent long words / handles from breaking cards */
+.post-card, .profile-identity, .story-preview-card { overflow-wrap: anywhere; }
+
+/* Images never overflow their cards */
+.post-card img, .profile-cover img { max-width: 100%; }
+
+/* Keep disabled controls visibly inert */
+button:disabled, .chip-pill[disabled] { cursor: not-allowed; }
+
+/* Thin, quiet scrollbars on desktop */
+@media (hover: hover) and (pointer: fine) {
+  * { scrollbar-width: thin; scrollbar-color: var(--hairline) transparent; }
+  *::-webkit-scrollbar { width: 8px; height: 8px; }
+  *::-webkit-scrollbar-thumb { background: var(--hairline); border-radius: 8px; }
+  *::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+}
+
+/* Respect reduced motion for everything added above */
+@media (prefers-reduced-motion: reduce) {
+  .chip-pill, .soft-input:focus, .soft-textarea:focus { transition: none; }
+}

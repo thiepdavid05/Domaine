@@ -1,0 +1,311 @@
+/* ============================================================================
+   DOMANE MOTION — interaction-level animations
+   Consumes tokens.css + motion.css keyframes. Imported AFTER all components,
+   BEFORE surface-polish.css so its specificity wins component conflicts.
+   ============================================================================ */
+
+/* ── Cross-document view transitions (Chromium 111+) ───────────── */
+
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root) {
+  animation: domane-fade-out 180ms var(--ease-in) both;
+}
+
+::view-transition-new(root) {
+  animation: domane-fade-in 220ms var(--ease-out) both;
+}
+
+/* ── Story ring breathing (unread only) ────────────────────────── */
+
+.story-tile.is-unread .story-ring {
+  animation: domane-story-breathe 3s ease-in-out infinite;
+}
+
+/* ── Feed card stagger on FIRST hydration only ─────────────────── */
+
+html:not(.domane-hydrated) .home-feed-list > .post-card,
+html:not(.domane-hydrated) .explore-feed-list > .post-card,
+html:not(.domane-hydrated) .saved-feed-list > .post-card,
+html:not(.domane-hydrated) .profile-feed-list > .post-card {
+  animation: domane-enter-up var(--dur-standard) var(--ease-out) both;
+}
+
+html:not(.domane-hydrated) .home-feed-list > .post-card:nth-child(1),
+html:not(.domane-hydrated) .explore-feed-list > .post-card:nth-child(1) { animation-delay: 0ms; }
+html:not(.domane-hydrated) .home-feed-list > .post-card:nth-child(3),
+html:not(.domane-hydrated) .explore-feed-list > .post-card:nth-child(3) { animation-delay: 40ms; }
+html:not(.domane-hydrated) .home-feed-list > .post-card:nth-child(5),
+html:not(.domane-hydrated) .explore-feed-list > .post-card:nth-child(5) { animation-delay: 80ms; }
+html:not(.domane-hydrated) .home-feed-list > .post-card:nth-child(7),
+html:not(.domane-hydrated) .explore-feed-list > .post-card:nth-child(7) { animation-delay: 120ms; }
+html:not(.domane-hydrated) .home-feed-list > .post-card:nth-child(9),
+html:not(.domane-hydrated) .explore-feed-list > .post-card:nth-child(9) { animation-delay: 160ms; }
+
+/* ── Modal backdrop + sheet entry/exit ─────────────────────────── */
+
+.modal-backdrop {
+  opacity: 0;
+  transition: opacity var(--dur-standard) var(--ease-out);
+  will-change: opacity;
+}
+
+.modal-backdrop.is-open {
+  opacity: 1;
+}
+
+.modal-backdrop.is-closing {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-in);
+  pointer-events: none;
+}
+
+.sheet-panel {
+  transform: translateY(24px) scale(0.98);
+  opacity: 0;
+  transition:
+    transform var(--dur-standard) var(--ease-out),
+    opacity var(--dur-standard) var(--ease-out);
+  will-change: transform, opacity;
+}
+
+.sheet-panel.is-open {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+}
+
+.sheet-panel.is-closing {
+  transform: translateY(24px) scale(0.98);
+  opacity: 0;
+  transition:
+    transform var(--dur-quick) var(--ease-in),
+    opacity var(--dur-quick) var(--ease-in);
+}
+
+.sheet-panel.is-swiping {
+  transition: none;
+}
+
+/* On tablet+, sheets are centered modals — shorter distance entry */
+@media (min-width: 640px) {
+  .sheet-panel {
+    transform: translateY(8px) scale(0.97);
+  }
+  .sheet-panel.is-open {
+    transform: translateY(0) scale(1);
+  }
+  .sheet-panel.is-closing {
+    transform: translateY(8px) scale(0.97);
+  }
+}
+
+/* ── Story viewer entry/exit ───────────────────────────────────── */
+
+.story-viewer {
+  opacity: 0;
+  transition: opacity var(--dur-standard) var(--ease-out);
+}
+
+.story-viewer.is-open {
+  opacity: 1;
+}
+
+.story-viewer.is-closing {
+  opacity: 0;
+  transition: opacity var(--dur-quick) var(--ease-in);
+}
+
+.story-viewer__inner {
+  transform: scale(0.96);
+  transition: transform var(--dur-standard) var(--ease-out);
+}
+
+.story-viewer.is-open .story-viewer__inner {
+  transform: scale(1);
+}
+
+.story-viewer.is-closing .story-viewer__inner {
+  transform: scale(0.96);
+  transition: transform var(--dur-quick) var(--ease-in);
+}
+
+/* ── Story progress bar (auto-advance 6s) ──────────────────────── */
+
+.story-progress__bar {
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: domane-story-progress 6s linear forwards;
+}
+
+@keyframes domane-story-progress {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* Pause while user is interacting */
+.story-viewer:hover .story-progress__bar,
+.story-viewer:focus-within .story-progress__bar {
+  animation-play-state: paused;
+}
+
+/* ── Toast slide-in ────────────────────────────────────────────── */
+
+.toast-item {
+  animation: domane-toast-in var(--dur-standard) var(--ease-out) both;
+}
+
+/* ── Like heart burst overlay ──────────────────────────────────── */
+
+.post-like-burst-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.post-like-burst {
+  position: absolute;
+  width: 96px;
+  height: 96px;
+  transform: translate(-50%, -50%) scale(0);
+  color: var(--brand-blue);
+  filter: drop-shadow(0 4px 16px rgba(31, 91, 255, 0.42));
+  animation: domane-like-burst 640ms var(--ease-out) forwards;
+}
+
+.post-like-burst svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+@keyframes domane-like-burst {
+  0%   { opacity: 0;   transform: translate(-50%, -50%) scale(0.6); }
+  20%  { opacity: 1;   transform: translate(-50%, -50%) scale(1.15); }
+  50%  { opacity: 1;   transform: translate(-50%, -50%) scale(1); }
+  100% { opacity: 0;   transform: translate(-50%, -50%) scale(1.35); }
+}
+
+.post-like-particles {
+  position: absolute;
+}
+
+.post-like-particle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--brand-blue);
+  opacity: 0;
+  animation: domane-like-particle 640ms var(--ease-out) forwards;
+}
+
+@keyframes domane-like-particle {
+  0%   { opacity: 0;   transform: translate(-50%, -50%) scale(0.5); }
+  30%  { opacity: 1; }
+  100% { opacity: 0;   transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.8); }
+}
+
+/* ── Post media — repositioning base for burst, gesture-friendly ─ */
+
+.post-media {
+  position: relative;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.post-media img,
+.post-media .post-artwork-svg {
+  transition: transform var(--dur-standard) var(--ease-out);
+}
+
+/* ── Reaction tray entry + stagger ─────────────────────────────── */
+
+.reaction-tray {
+  animation: domane-scale-in var(--dur-quick) var(--ease-spring) both;
+  transform-origin: bottom center;
+}
+
+.reaction-tray__btn {
+  animation: domane-enter-up var(--dur-quick) var(--ease-out) both;
+}
+
+.reaction-tray__btn:nth-child(1) { animation-delay: 20ms; }
+.reaction-tray__btn:nth-child(2) { animation-delay: 50ms; }
+.reaction-tray__btn:nth-child(3) { animation-delay: 80ms; }
+.reaction-tray__btn:nth-child(4) { animation-delay: 110ms; }
+.reaction-tray__btn:nth-child(5) { animation-delay: 140ms; }
+
+/* ── Button press feedback ─────────────────────────────────────── */
+
+.btn-pill:active:not(:disabled),
+.chip-pill:active:not(:disabled) {
+  transform: scale(0.96);
+  transition: transform var(--dur-instant) var(--ease-out);
+}
+
+.post-action-pill:active {
+  transform: scale(0.9);
+  transition: transform var(--dur-instant) var(--ease-out);
+}
+
+/* ── Focus ring animation ──────────────────────────────────────── */
+
+:focus-visible {
+  outline: 2px solid var(--brand-blue);
+  outline-offset: 3px;
+  animation: domane-focus-in var(--dur-quick) var(--ease-out) both;
+}
+
+@keyframes domane-focus-in {
+  from { outline-offset: 0;   outline-color: transparent; }
+  to   { outline-offset: 3px; outline-color: var(--brand-blue); }
+}
+
+/* ── Empty state fade-in ───────────────────────────────────────── */
+
+.empty-state {
+  animation: domane-fade-in var(--dur-standard) var(--ease-out) both;
+}
+
+/* ── Reduced-motion overrides ──────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .post-like-burst,
+  .post-like-particle,
+  .story-tile.is-unread .story-ring,
+  .reaction-tray,
+  .reaction-tray__btn,
+  .toast-item,
+  .empty-state {
+    animation: none !important;
+  }
+
+  .story-progress__bar {
+    transform: scaleX(1);
+    animation: none !important;
+  }
+
+  .modal-backdrop,
+  .sheet-panel,
+  .story-viewer,
+  .story-viewer__inner {
+    transition: none !important;
+    transform: none !important;
+    opacity: 1 !important;
+  }
+
+  html:not(.domane-hydrated) .home-feed-list > .post-card,
+  html:not(.domane-hydrated) .explore-feed-list > .post-card,
+  html:not(.domane-hydrated) .saved-feed-list > .post-card,
+  html:not(.domane-hydrated) .profile-feed-list > .post-card {
+    animation: none !important;
+  }
+}

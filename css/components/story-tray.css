@@ -1,0 +1,288 @@
+/* ============================================================================
+   DOMANE STORY TRAY — rectangular image-first cards
+   ═══════════════════════════════════════════════════════════════════════════
+   POLISH PASS: redesigned from circular rings to wide image-first cards
+   that match the "Discover" reference. Each card shows the Domain's story
+   or featured image, a LIVE / Public badge, and the Domain name below.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.story-tray {
+  position: relative;
+  width: 100%;
+  background: transparent;
+  padding: 4px 0 8px;
+}
+
+.story-tray__scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 16px 10px;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  scroll-padding: 0 16px;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  cursor: grab;
+}
+
+.story-tray__scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.story-tray__scroll.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+}
+
+.story-tray__scroll.is-dragging .story-tile {
+  pointer-events: none;
+}
+
+/* ── Story card (rectangular) ──────────────────────────────── */
+
+.story-tile {
+  width: 132px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scroll-snap-align: start;
+  text-align: left;
+  background: transparent;
+  transition: transform var(--dur-quick) var(--ease-out);
+}
+
+.story-tile:active {
+  transform: scale(0.97);
+}
+
+.story-tile__media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--surface-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.story-tile__media img,
+.story-tile__media .avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Fallback: gradient-tinted media when the Domain has no avatar image */
+.story-tile__media--fallback {
+  background:
+    linear-gradient(135deg, rgba(31, 91, 255, 0.16), rgba(128, 87, 232, 0.16)),
+    var(--surface-soft);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-tile__media--fallback .avatar {
+  width: 56px;
+  height: 56px;
+  font-size: 1.15rem;
+  box-shadow: 0 4px 14px rgba(31, 91, 255, 0.24);
+}
+
+/* Small badge top-right: LIVE / Public / Residents */
+.story-tile__badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--accent-red);
+  color: #FFFFFF;
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
+}
+
+.story-tile__badge--public {
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+}
+
+.story-tile__badge--residents {
+  background: var(--brand-blue);
+  color: var(--on-blue);
+}
+
+/* Unread indicator: thin blue ring around media */
+.story-tile.is-unread .story-tile__media {
+  box-shadow: 0 0 0 2px var(--brand-blue), var(--shadow-sm);
+}
+
+/* Viewed state: muted */
+.story-tile.is-viewed .story-tile__media img {
+  opacity: 0.85;
+}
+
+/* Own story tile: "+" badge overlay bottom-right */
+.story-tile__add-badge {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--brand-blue);
+  color: var(--on-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--surface);
+  box-shadow: 0 2px 8px rgba(31, 91, 255, 0.3);
+}
+
+/* ── Meta row below card ──────────────────────────────────── */
+
+.story-tile__meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 2px;
+  min-width: 0;
+}
+
+.story-tile__meta .avatar {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  font-size: 0.6rem;
+}
+
+.story-tile__name {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.story-tile__sub {
+  display: none;
+}
+
+/* ── Navigation arrows (desktop only) ──────────────────────── */
+
+.story-tray::before,
+.story-tray::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 44px;
+  width: 32px;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-quick);
+}
+
+.story-tray::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--bg), transparent);
+}
+
+.story-tray::after {
+  right: 0;
+  background: linear-gradient(270deg, var(--bg), transparent);
+}
+
+.story-tray.has-left::before,
+.story-tray.has-right::after {
+  opacity: 1;
+}
+
+.story-tray__nav {
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-elevated);
+  color: var(--ink);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-sm);
+}
+
+.story-tray__nav--prev {
+  left: 4px;
+}
+
+.story-tray__nav--next {
+  right: 4px;
+}
+
+.story-tray__nav:hover {
+  background: var(--brand-subtle);
+  color: var(--brand-blue);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .story-tray.has-left .story-tray__nav--prev,
+  .story-tray.has-right .story-tray__nav--next {
+    display: inline-flex;
+  }
+}
+
+/* ── Dark mode adjustments ────────────────────────────────── */
+
+[data-theme="dark"] .story-tile__badge--public {
+  background: rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  backdrop-filter: blur(8px);
+}
+
+[data-theme="dark"] .story-tile.is-unread .story-tile__media {
+  box-shadow: 0 0 0 2px #7A9EFF, var(--shadow-sm);
+}
+
+/* ── "See All" tile ───────────────────────────────────────── */
+
+.story-tile--all .story-tile__media {
+  background: var(--subtle-fill);
+  border: 1.5px dashed var(--hairline);
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: border-color var(--dur-quick), background-color var(--dur-quick), color var(--dur-quick);
+}
+
+.story-tile--all:hover .story-tile__media {
+  border-color: var(--brand-border);
+  background: var(--brand-subtle);
+  color: var(--brand-blue);
+}
+
+.story-tile--all .story-tile__name {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.story-tile--all:hover .story-tile__name {
+  color: var(--brand-blue);
+}

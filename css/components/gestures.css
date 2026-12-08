@@ -1,0 +1,150 @@
+/* ============================================================================
+   DOMANE GESTURES — pull-refresh, compose radial menu, swipe-back feedback
+   ============================================================================ */
+
+/* ── Pull-to-refresh indicator ─────────────────────────────── */
+
+.pull-refresh {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 6px);
+  left: 50%;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--surface-elevated);
+  border: 1px solid var(--hairline);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+  transform: translateY(-40px) translateX(-50%);
+  opacity: 0;
+  transition:
+    transform 200ms var(--ease-out),
+    opacity 200ms var(--ease-out);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.pull-refresh__spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--hairline);
+  border-top-color: var(--brand-blue);
+  transition: transform 200ms var(--ease-out);
+}
+
+.pull-refresh.is-ready .pull-refresh__spinner {
+  border-top-color: var(--brand-blue);
+  transform: rotate(180deg);
+}
+
+.pull-refresh.is-refreshing .pull-refresh__spinner {
+  animation: domane-spin 700ms linear infinite;
+}
+
+/* ── Compose radial menu ──────────────────────────────────── */
+
+.compose-radial-menu {
+  position: fixed;
+  min-width: 196px;
+  background: var(--surface-elevated);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 6px;
+  z-index: 85;
+  opacity: 0;
+  transform: translateY(-4px) scale(0.96);
+  transform-origin: top right;
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
+  will-change: transform, opacity;
+}
+
+.compose-radial-menu.is-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.compose-radial-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-align: left;
+  transition:
+    background-color 150ms var(--ease-out),
+    transform 100ms var(--ease-out);
+}
+
+.compose-radial-btn:hover {
+  background: var(--subtle-fill);
+}
+
+.compose-radial-btn:active {
+  background: var(--subtle-fill-hover);
+  transform: scale(0.98);
+}
+
+.compose-radial-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-xs);
+  background: var(--brand-subtle);
+  color: var(--brand-blue);
+  flex-shrink: 0;
+}
+
+/* ── Swipe-back helpers ──────────────────────────────────── */
+
+.app-main {
+  will-change: transform, opacity;
+}
+
+/* ── Story viewer swipe-down (used by modals.js) ─────────── */
+
+.story-viewer.is-swiping-down {
+  transition: none;
+  cursor: grabbing;
+}
+
+.story-viewer.is-swiping-down .story-viewer__inner {
+  transition: none;
+}
+
+/* ── Reduced motion ──────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .pull-refresh,
+  .compose-radial-menu,
+  .compose-radial-btn {
+    transition: none !important;
+  }
+  .pull-refresh.is-refreshing .pull-refresh__spinner {
+    animation: none !important;
+  }
+  .app-main {
+    transition: none !important;
+    will-change: auto;
+  }
+}
+
+/* ── Responsive — widen tap area for menu on small phones ── */
+
+@media (max-width: 359px) {
+  .compose-radial-menu {
+    min-width: 172px;
+  }
+}
