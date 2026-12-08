@@ -1,0 +1,404 @@
+/* ============================================================================
+   DOMANE SEARCH — sticky search bar, tab strip, results
+   ============================================================================ */
+
+.search-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - var(--header-height));
+}
+
+/* ── Search bar ─────────────────────────────────────────────── */
+
+.search-bar-band {
+  position: sticky;
+  top: var(--header-height);
+  z-index: 12;
+  background: var(--surface);
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.search-bar-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-bar-icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-secondary);
+  pointer-events: none;
+  display: inline-flex;
+}
+
+.search-bar-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 40px 0 42px;
+  border-radius: var(--radius-sm);
+  background: var(--subtle-fill);
+  border: 1.5px solid transparent;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  transition:
+    background-color var(--dur-quick) var(--ease-out),
+    border-color var(--dur-quick) var(--ease-out),
+    box-shadow var(--dur-quick) var(--ease-out);
+}
+
+.search-bar-input::placeholder {
+  color: var(--text-muted);
+}
+
+.search-bar-input:focus {
+  outline: none;
+  background: var(--surface-elevated);
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 3px rgba(31, 91, 255, 0.12);
+}
+
+.search-bar-clear {
+  position: absolute;
+  right: 8px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+  transition: background-color var(--dur-quick) var(--ease-out);
+}
+
+.search-bar-clear:hover {
+  background: var(--subtle-fill-hover);
+}
+
+/* ── Tab strip ─────────────────────────────────────────────── */
+
+.search-tabs {
+  position: sticky;
+  top: calc(var(--header-height) + 68px);
+  z-index: 11;
+  display: flex;
+  background: var(--surface);
+  border-bottom: 1px solid var(--hairline);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.search-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.search-tab {
+  flex: 1;
+  min-width: 84px;
+  min-height: 44px;
+  padding: 12px 10px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition:
+    color var(--dur-quick) var(--ease-out),
+    border-color var(--dur-quick) var(--ease-out);
+  letter-spacing: -0.005em;
+}
+
+.search-tab.is-active {
+  color: var(--ink-strong);
+  border-bottom-color: var(--brand-blue);
+}
+
+.search-tab:active {
+  transform: scale(0.98);
+}
+
+/* ── Result rows (Domains + People) ────────────────────────── */
+
+.search-results {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0 12px;
+}
+
+.search-domain-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  text-align: left;
+  width: 100%;
+  transition: background-color var(--dur-quick) var(--ease-out);
+}
+
+.search-domain-row:hover {
+  background: var(--subtle-fill);
+}
+
+.search-domain-row:active {
+  background: var(--subtle-fill-hover);
+}
+
+.search-domain-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.search-domain-name-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.search-domain-name {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  letter-spacing: -0.005em;
+}
+
+.search-domain-sub {
+  font-size: 0.78125rem;
+  color: var(--text-secondary);
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.search-domain-bio {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 3px;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── Recent searches + suggested chips ────────────────────── */
+
+.search-recent-wrap {
+  padding: 16px;
+}
+
+.search-recent-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.search-recent-title {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  letter-spacing: -0.005em;
+}
+
+.search-recent-clear {
+  font-size: 0.75rem;
+  color: var(--brand-blue);
+  font-weight: 600;
+}
+
+.search-recent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.search-recent-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  text-align: left;
+  width: 100%;
+  color: var(--ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: color var(--dur-quick) var(--ease-out);
+}
+
+.search-recent-item:hover {
+  color: var(--brand-blue);
+}
+
+.search-recent-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--subtle-fill);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.search-suggested-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 16px 16px;
+}
+
+/* ── Empty state ───────────────────────────────────────────── */
+
+.search-empty {
+  padding: 56px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.search-empty-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--subtle-fill);
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.search-empty h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  margin: 0 0 6px;
+  letter-spacing: -0.005em;
+}
+
+.search-empty p {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 260px;
+}
+
+/* ── Topics grid (categories + territories) ────────────────── */
+
+.search-topic-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding: 12px 16px 16px;
+}
+
+@media (min-width: 640px) {
+  .search-topic-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .search-topic-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.search-topic-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--hairline);
+  text-align: left;
+  transition:
+    border-color var(--dur-quick) var(--ease-out),
+    transform var(--dur-quick) var(--ease-out),
+    box-shadow var(--dur-quick) var(--ease-out);
+}
+
+.search-topic-card:hover {
+  border-color: var(--brand-border);
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.search-topic-card:active {
+  transform: scale(0.98);
+}
+
+.search-topic-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+  letter-spacing: -0.005em;
+}
+
+.search-topic-count {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Posts tab — reuse home feed but with tighter spacing ──── */
+
+#search-posts-list {
+  padding-top: 4px;
+}
+
+/* ── Layout adjustments by breakpoint ──────────────────────── */
+
+@media (max-width: 599px) {
+  .search-bar-band {
+    padding: 10px 12px;
+  }
+
+  .search-tabs {
+    top: calc(var(--header-height) + 62px);
+  }
+
+  .search-tab {
+    min-width: 76px;
+    font-size: 0.78rem;
+    padding: 10px 6px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .search-bar-band {
+    position: relative;
+    top: auto;
+    border-top-left-radius: var(--radius-lg);
+    border-top-right-radius: var(--radius-lg);
+    border-bottom: 1px solid var(--hairline);
+    border: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+    margin-top: 20px;
+  }
+
+  .search-shell {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--hairline);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    margin-top: 20px;
+  }
+
+  .search-bar-band {
+    border: 0;
+    border-bottom: 1px solid var(--hairline);
+    margin-top: 0;
+    border-radius: 0;
+  }
+
+  .search-tabs {
+    position: relative;
+    top: auto;
+  }
+}

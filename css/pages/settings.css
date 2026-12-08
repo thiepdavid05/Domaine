@@ -1,0 +1,158 @@
+/* ============================================================================
+   DOMANE SETTINGS — session card, preferences, reset with typed confirm
+   ============================================================================ */
+
+.settings-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.settings-card {
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: var(--shadow-xs);
+}
+
+.settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+/* ── Session card ──────────────────────────────────────────── */
+
+.settings-card--session {
+  background: linear-gradient(135deg, var(--brand-subtle) 0%, var(--surface) 100%);
+  border-color: var(--brand-border);
+}
+
+[data-theme="dark"] .settings-card--session {
+  background: linear-gradient(135deg, var(--brand-subtle) 0%, var(--surface) 100%);
+}
+
+.settings-session-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.settings-session-avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--brand-blue);
+  color: var(--on-blue);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+}
+
+.settings-session-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ── Nav rows (Content Library section) ────────────────────── */
+
+.settings-nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--hairline);
+  transition: color var(--dur-quick) var(--ease-out);
+  color: var(--ink);
+}
+
+.settings-nav-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.settings-nav-row:hover {
+  color: var(--brand-blue);
+}
+
+.settings-nav-row svg {
+  color: var(--text-muted);
+  transition: transform var(--dur-quick) var(--ease-out);
+}
+
+.settings-nav-row:hover svg {
+  transform: translateX(3px);
+  color: var(--brand-blue);
+}
+
+/* ── Reset confirm ─────────────────────────────────────────── */
+
+.settings-reset-confirm {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: rgba(227, 91, 98, 0.06);
+  border: 1px solid rgba(227, 91, 98, 0.24);
+  animation: domane-fade-in var(--dur-quick) var(--ease-out) both;
+}
+
+[data-theme="dark"] .settings-reset-confirm {
+  background: rgba(227, 91, 98, 0.12);
+  border-color: rgba(227, 91, 98, 0.36);
+}
+
+.settings-reset-confirm .t-label {
+  color: var(--accent-red);
+  font-size: 0.8125rem;
+}
+
+.settings-reset-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+/* ── Reduced motion ────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .settings-reset-confirm {
+    animation: none !important;
+  }
+  .settings-nav-row svg {
+    transition: none !important;
+  }
+}
+
+/* ── Responsive ────────────────────────────────────────────── */
+
+@media (max-width: 599px) {
+  .settings-card {
+    border-left: 0;
+    border-right: 0;
+    border-radius: 0;
+  }
+
+  .settings-stack {
+    gap: 8px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .settings-stack {
+    max-width: 620px;
+    margin: 0 auto;
+  }
+}

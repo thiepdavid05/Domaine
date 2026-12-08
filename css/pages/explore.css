@@ -1,0 +1,137 @@
+.explore-search-band {
+  background-color: var(--surface);
+  padding: 12px 16px 2px;
+}
+
+.explore-search-band__head {
+  margin-bottom: 10px;
+}
+
+.explore-advanced-search-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  background-color: var(--subtle-fill);
+  border: 1px solid var(--hairline);
+  color: var(--text-secondary);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition:
+    background-color var(--dur-quick) var(--ease-out),
+    color var(--dur-quick) var(--ease-out);
+}
+
+.explore-advanced-search-link:hover {
+  background-color: var(--brand-subtle);
+  color: var(--brand-blue);
+}
+
+.explore-search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.explore-search-box__icon {
+  position: absolute;
+  left: 14px;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.explore-search-box .soft-input {
+  padding-left: 40px;
+  padding-right: 38px;
+}
+
+.explore-search-box__clear {
+  position: absolute;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-secondary);
+}
+
+.discover-band {
+  background-color: var(--surface);
+  padding: 14px 0;
+}
+
+.discover-band__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px 10px;
+}
+
+.discover-carousel {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 2px 16px 4px;
+  scrollbar-width: none;
+}
+
+.discover-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.discover-card {
+  width: 236px;
+  flex-shrink: 0;
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  box-shadow: var(--shadow-xs);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.discover-card__bio {
+  font-size: 0.8125rem;
+  color: var(--ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.35em;
+}
+
+.stream-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+}
+
+@media (min-width: 760px) {
+  .explore-search-band,
+  .discover-band {
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+  }
+
+  .explore-discover-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+  }
+
+  .explore-discover-grid .discover-card {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1200px) {
+  .explore-discover-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

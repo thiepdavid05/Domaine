@@ -1,1 +1,202 @@
+/* ============================================================================
+   DOMANE HOME — Discover-style layout
+   ═══════════════════════════════════════════════════════════════════════════
+   POLISH PASS 3:
+     • Full-width edge-to-edge feed on mobile (post cards inherit from
+       post-card.css @media max-width 599px rule)
+     • Hero title + dot, "Featured" row, mode tabs, filter chips
+     • Bottom padding reserves space for the floating nav
+   ═══════════════════════════════════════════════════════════════════════════ */
 
+/* ── Home shell ─────────────────────────────────────────────── */
+
+.home-shell {
+  display: flex;
+  flex-direction: column;
+}
+
+.app-main {
+  background: var(--bg);
+}
+
+/* ── Hero: big title + dot ──────────────────────────────────── */
+
+.home-hero {
+  padding: 12px 20px 4px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.home-hero__titlewrap {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+
+.home-hero__title {
+  font-size: clamp(2rem, 7vw, 2.5rem);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+  margin: 0;
+}
+
+.home-hero__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--brand-blue);
+  flex-shrink: 0;
+  margin-top: 14px;
+  box-shadow: 0 0 0 3px rgba(31, 91, 255, 0.14);
+}
+
+/* ── Featured row ───────────────────────────────────────────── */
+
+.home-featured {
+  padding: 12px 0 6px;
+}
+
+.home-featured__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding: 0 20px 10px;
+}
+
+.home-featured__title {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.home-featured__link {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--brand-blue);
+}
+
+/* Featured row uses story-tile cards, but reuses the same scroll container
+   styling as the story tray for edge fades + horizontal scroll. */
+
+#home-featured-scroll {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 20px 10px;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+#home-featured-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+/* ── Mode tabs (For You / Residents) ────────────────────────── */
+
+.home-mode-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 8px 20px 6px;
+}
+
+.home-mode-tab {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: transparent;
+  transition: background-color var(--dur-quick), color var(--dur-quick);
+}
+
+.home-mode-tab:hover {
+  color: var(--ink);
+}
+
+.home-mode-tab.is-active {
+  background: var(--ink);
+  color: var(--on-blue);
+}
+
+/* ── Filter strip ───────────────────────────────────────────── */
+
+.home-filter-strip {
+  display: flex;
+  gap: 8px;
+  padding: 2px 20px 12px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.home-filter-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.home-filter-strip .chip-pill {
+  height: 32px;
+  padding: 0 14px;
+  font-size: 0.8125rem;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+}
+
+/* ── Mode hint ─────────────────────────────────────────────── */
+
+.home-mode-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 20px 8px;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+/* ── Feed list ─────────────────────────────────────────────── */
+
+.home-feed-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 0 0 110px;
+  min-height: 60vh;
+}
+
+/* On mobile, cards are edge-to-edge (post-card.css handles radius removal) */
+@media (max-width: 599px) {
+  .home-feed-list {
+    padding: 0 0 108px;
+    gap: 6px;
+  }
+}
+
+@media (min-width: 600px) {
+  .home-feed-list {
+    gap: 16px;
+    padding: 4px 20px 96px;
+  }
+}
+
+/* ── Empty states spacing ──────────────────────────────────── */
+
+.home-feed-list .empty-state {
+  margin: 8px 20px;
+}
+
+/* ── Reduced motion ────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .home-mode-tab,
+  .home-filter-strip .chip-pill {
+    transition: none !important;
+  }
+}

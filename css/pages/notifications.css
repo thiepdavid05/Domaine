@@ -1,0 +1,40 @@
+.notif-header-band {
+  background-color: var(--surface);
+  padding: 14px 16px 4px;
+}
+
+.notif-row {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 15px 16px;
+  background-color: var(--surface);
+  border-bottom: 1px solid var(--hairline);
+  text-align: left;
+}
+
+.notif-row.is-unread {
+  background-color: var(--brand-subtle);
+}
+
+.notif-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-top: 6px;
+  background-color: var(--hairline);
+  flex-shrink: 0;
+}
+
+.notif-row.is-unread .notif-dot {
+  background-color: var(--brand-blue);
+}
+
+@media (min-width: 600px) {
+  .notif-card-shell {
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+}

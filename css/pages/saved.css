@@ -1,0 +1,12 @@
+.saved-header {
+  background-color: var(--surface);
+  padding: 16px;
+}
+
+@media (min-width: 600px) {
+  .saved-header {
+    border: 1px solid var(--hairline);
+    border-radius: var(--radius-md);
+    margin-bottom: 14px;
+  }
+}

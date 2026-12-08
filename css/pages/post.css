@@ -1,0 +1,47 @@
+.post-detail-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.post-analytics-card {
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  box-shadow: var(--shadow-xs);
+}
+
+.post-comments-card {
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-xs);
+}
+
+/* ── Residents-only gate ─────────────────────────────────────── */
+
+.restricted-post-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 36px 22px;
+  text-align: center;
+}
+
+.restricted-post-state__icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+  background-color: var(--brand-subtle);
+  color: var(--brand-blue);
+}

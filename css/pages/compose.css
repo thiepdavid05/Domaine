@@ -1,0 +1,57 @@
+.compose-panel {
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  box-shadow: var(--shadow-xs);
+}
+
+.compose-preview-img {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--hairline);
+}
+
+.compose-row-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.compose-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--subtle-fill);
+  border: 1px solid var(--hairline);
+}
+
+.story-upload__drop{display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 12px;border:1.5px dashed var(--hairline);border-radius:var(--radius-md);background:var(--subtle-fill);cursor:pointer;color:var(--text-secondary);text-align:center}
+.story-upload__drop:hover{border-color:var(--brand-blue);color:var(--brand-blue)}
+.story-upload__preview{position:relative;display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.story-upload__preview img{width:100%;max-height:320px;object-fit:cover;border-radius:var(--radius-md)}
+
+/* ── Draft restored banner ───────────────────────────────────── */
+.compose-draft-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;margin-bottom:12px;border-radius:var(--radius-md);background:var(--brand-subtle);color:var(--brand-blue);font-size:.8rem;font-weight:600}
+.compose-draft-banner>span{display:inline-flex;align-items:center;gap:6px;min-width:0}
+.compose-draft-clear{flex-shrink:0;padding:6px 12px;border-radius:var(--radius-pill);background:var(--surface);color:var(--ink);border:1px solid var(--hairline);font-size:.76rem;font-weight:650;transition:background-color var(--dur-quick) var(--ease-out),transform var(--dur-quick) var(--ease-out)}
+.compose-draft-clear:hover{background:var(--subtle-fill)}
+.compose-draft-clear:active{transform:scale(.96)}
+
+/* ── Status panel tabs ───────────────────────────────────────── */
+.story-panel-tabs{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0}
+.story-panel-tab{width:36px;height:36px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--subtle-fill);color:var(--text-secondary);border:1px solid var(--hairline);font-size:.82rem;font-weight:700;font-variant-numeric:tabular-nums;transition:background-color var(--dur-quick) var(--ease-out),color var(--dur-quick) var(--ease-out),border-color var(--dur-quick) var(--ease-out),transform var(--dur-quick) var(--ease-out)}
+.story-panel-tab:hover{background:var(--subtle-fill-hover)}
+.story-panel-tab:active{transform:scale(.94)}
+.story-panel-tab.is-active{background:var(--brand-blue);border-color:var(--brand-blue);color:var(--on-blue)}
+.story-panel-tab--add{background:transparent;border-style:dashed;color:var(--brand-blue)}
+.story-panel-tab--add:hover{border-color:var(--brand-blue);background:var(--brand-subtle)}
+.story-upload{display:flex;flex-direction:column;gap:10px;width:100%}
