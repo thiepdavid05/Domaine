@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1F5BFF" />
+  <meta name="description" content="Domane — Intentional personal domains, attributed Resonance, and Creator Studio analytics." />
+  <title>Domane · Home</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32.png" />
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" />
+
+  <!-- External image hosts — preconnect improves LCP for feed media -->
+  <link rel="preconnect" href="https://picsum.photos" crossorigin />
+  <link rel="preconnect" href="https://fastly.picsum.photos" crossorigin />
+
+  <!-- Theme boot — synchronous, before CSS, prevents flash of wrong theme -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('domane_theme_pref') === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- View transition error suppression -->
+  <script>
+    (function () {
+      function isTransitionError(err) {
+        if (!err) return false;
+        if (err.name === 'InvalidStateError') return true;
+        var msg = String(err.message || '');
+        return (
+          msg.indexOf('ViewTransition') !== -1 ||
+          msg.indexOf('opt-in disabled') !== -1 ||
+          msg.indexOf('Transition was aborted') !== -1
+        );
+      }
+      window.addEventListener('unhandledrejection', function (event) {
+        if (isTransitionError(event.reason)) {
+          try { event.preventDefault(); } catch (e) {}
+        }
+      });
+      window.addEventListener('error', function (event) {
+        if (isTransitionError(event.error)) {
+          try { event.preventDefault(); } catch (e) {}
+        }
+      });
+    })();
+  </script>
+
+  <!-- NOTE: onboarding gate is now enforced by initAppShell (js/components/shell.js).
+       The inline gate script that used to live here has been REMOVED in Phase 2.
+       shell.js checks store.isSignedIn() + ONBOARDED_KEY before rendering chrome;
+       onboarding.html and signup.html are the only pages allowed without those. -->
+
+  <link rel="stylesheet" href="css/main.css" />
+  <link rel="stylesheet" href="css/pages/home.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <header class="top-header" id="shell-header"></header>
+    <div class="app-frame">
+      <aside class="app-sidebar" id="shell-sidebar"></aside>
+      <main class="app-main" id="page-main" tabindex="-1">
+        <div id="page-root"></div>
+      </main>
+      <aside class="app-right-rail" id="shell-right-rail"></aside>
+    </div>
+    <div class="pill-nav-wrap" id="shell-pill-nav"></div>
+  </div>
+
+  <noscript>
+    <div style="padding:40px 24px;text-align:center;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;color:#171923;">
+      <h1 style="font-size:1.5rem;font-weight:700;margin:0 0 12px;letter-spacing:-0.02em;">Domane needs JavaScript</h1>
+      <p style="font-size:0.9375rem;line-height:1.5;color:#687083;margin:0;max-width:360px;margin-left:auto;margin-right:auto;">
+        Please enable JavaScript in your browser to use Domane.
+      </p>
+    </div>
+  </noscript>
+
+  <script type="module" src="js/pages/home.js"></script>
+</body>
+</html>

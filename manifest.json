@@ -1,0 +1,26 @@
+{
+  "name": "Domane — Social Domains Network",
+  "short_name": "Domane",
+  "description": "Social publishing network built around personal Domains, voluntary Residents, permissioned Resonance, and Creator Studio analytics.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#1F5BFF",
+  "background_color": "#F8F8F8",
+  "categories": ["social", "photography", "lifestyle"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

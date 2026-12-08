@@ -1,0 +1,6 @@
+{
+  "name": "Domane",
+  "description": "One person. One domain. Social network built around personal Domains, Residents, DGI Top 100 rankings, Domain Resonance, and Creator Studio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
